@@ -28,6 +28,7 @@ public class DataInitializer implements CommandLineRunner {
     private final PasswordEncoder passwordEncoder;
     private final String defaultUsername;
     private final String defaultPassword;
+    private final boolean seedDemoData;
 
     public DataInitializer(
             AdminUserRepository adminUserRepository,
@@ -35,7 +36,8 @@ public class DataInitializer implements CommandLineRunner {
             DevUpdateRepository devUpdateRepository,
             PasswordEncoder passwordEncoder,
             @Value("${app.admin.username}") String defaultUsername,
-            @Value("${app.admin.password}") String defaultPassword
+            @Value("${app.admin.password}") String defaultPassword,
+            @Value("${app.seed-demo-data:false}") boolean seedDemoData
     ) {
         this.adminUserRepository = adminUserRepository;
         this.productRepository = productRepository;
@@ -43,6 +45,7 @@ public class DataInitializer implements CommandLineRunner {
         this.passwordEncoder = passwordEncoder;
         this.defaultUsername = defaultUsername;
         this.defaultPassword = defaultPassword;
+        this.seedDemoData = seedDemoData;
     }
 
     @Override
@@ -53,7 +56,7 @@ public class DataInitializer implements CommandLineRunner {
             log.info("Initial admin account created: username='{}'", defaultUsername);
         }
 
-        if (productRepository.count() == 0 && devUpdateRepository.count() == 0) {
+        if (seedDemoData && productRepository.count() == 0 && devUpdateRepository.count() == 0) {
             seedShowcaseDemoData();
         }
     }

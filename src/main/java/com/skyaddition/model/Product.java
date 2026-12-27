@@ -216,7 +216,7 @@ public class Product {
     }
 
     public void setGalleryImages(List<String> galleryImages) {
-        this.galleryImages = galleryImages != null ? galleryImages : new ArrayList<>();
+        this.galleryImages = galleryImages != null ? new ArrayList<>(galleryImages) : new ArrayList<>();
     }
 
     public List<String> getFeatures() {
@@ -224,7 +224,7 @@ public class Product {
     }
 
     public void setFeatures(List<String> features) {
-        this.features = features != null ? features : new ArrayList<>();
+        this.features = features != null ? new ArrayList<>(features) : new ArrayList<>();
     }
 
     public List<StoreLink> getStoreLinks() {
@@ -232,7 +232,7 @@ public class Product {
     }
 
     public void setStoreLinks(List<StoreLink> storeLinks) {
-        this.storeLinks = storeLinks != null ? storeLinks : new ArrayList<>();
+        this.storeLinks = storeLinks != null ? new ArrayList<>(storeLinks) : new ArrayList<>();
     }
 
     public LocalDate getReleaseDate() {

@@ -126,7 +126,7 @@ public class DevUpdate {
     }
 
     public void setGalleryImages(List<String> galleryImages) {
-        this.galleryImages = galleryImages != null ? galleryImages : new ArrayList<>();
+        this.galleryImages = galleryImages != null ? new ArrayList<>(galleryImages) : new ArrayList<>();
     }
 
     public String getRelatedIcao() {
