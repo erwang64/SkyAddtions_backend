@@ -1,0 +1,31 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: skyaddition-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3307/skyaddition?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:skyaddition}
+    password: ${SPRING_DATASOURCE_PASSWORD:skyaddition_dev}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 100MB
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:SkyAdditionDevSecretKey2026ChangeMeInProductionMinimum32BytesLong!}
+    expiration-ms: ${APP_JWT_EXPIRATION_MS:86400000}
+  admin:
+    username: ${APP_ADMIN_USERNAME:admin}
+    password: ${APP_ADMIN_PASSWORD:skyaddition2024}
+  upload:
+    dir: ${APP_UPLOAD_DIR:uploads}
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000}

@@ -1,0 +1,25 @@
+# Docker Compose pour le DÉVELOPPEMENT LOCAL (uniquement la BDD MySQL)
+# Note : exposé sur 3307 en local pour ne pas entrer en conflit avec un éventuel MySQL sur 3306.
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: skyaddition_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-skyaddition_root_dev}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-skyaddition}
+      MYSQL_USER: ${MYSQL_USER:-skyaddition}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-skyaddition_dev}
+    ports:
+      - "${MYSQL_LOCAL_PORT:-3307}:3306"
+    volumes:
+      - skyaddition_mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  skyaddition_mysql_data:
