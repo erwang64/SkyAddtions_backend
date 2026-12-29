@@ -48,6 +48,15 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/dev-updates/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/settings/public").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/contact").permitAll()
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/support/uploads",
+                                "/api/support/tickets",
+                                "/api/support/tickets/lookup",
+                                "/api/support/tickets/*/messages"
+                        ).permitAll()
+                        .requestMatchers(HttpMethod.PATCH, "/api/support/tickets/*/notifications").permitAll()
                         .requestMatchers("/api/admin/**", "/api/auth/me", "/api/auth/password").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )

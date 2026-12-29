@@ -17,6 +17,23 @@ spring:
     multipart:
       max-file-size: 25MB
       max-request-size: 100MB
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS:true}
+          ssl:
+            enable: ${MAIL_SMTP_SSL:false}
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
 
 app:
   jwt:
@@ -29,4 +46,8 @@ app:
     dir: ${APP_UPLOAD_DIR:uploads}
   cors:
     allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000}
+  mail:
+    from: ${APP_MAIL_FROM:noreply@skyaddition.com}
+    from-name: ${APP_MAIL_FROM_NAME:SkyAddition Support}
+    public-url: ${APP_PUBLIC_URL:http://localhost:5173}
   seed-demo-data: ${APP_SEED_DEMO_DATA:false}
